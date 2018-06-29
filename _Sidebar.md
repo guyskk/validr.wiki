@@ -1,4 +1,4 @@
-- [Validr Document](https://github.com/guyskk/validr/wiki)
+- [Table of Content](https://github.com/guyskk/validr/wiki)
 - English
     - [Schema Syntax](/guyskk/validr/wiki/Schema-Syntax)
     - [Usage & API](/guyskk/validr/wiki/Usage-&-API)
