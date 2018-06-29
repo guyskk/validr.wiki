@@ -1,5 +1,3 @@
-## Validr Document
-
 ### English
 
 - Schema Syntax
