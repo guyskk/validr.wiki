@@ -2,10 +2,10 @@
 
 ### English
 
-- Schema Syntax
-- Usage & API
-- Built-in Validators
-- Custom Validator
+- [Schema Syntax](../Schema-Syntax)
+- [Usage & API](../Usage-&-API)
+- [Built-in Validators](../Built-in-Validators)
+- [Custom Validator](../Custom-Validator)
 
 
 ### 中文
