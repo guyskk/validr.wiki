@@ -28,6 +28,8 @@ class User(Model):
 schema slice:
 
 ```python
+UserID = User['id']
+assert UserID == T.int
 Lite = User['id', 'name']
 assert Lite == T.dict(
     id=T.int,
@@ -44,7 +46,9 @@ asdict(user)
 # get fields
 fields(user)  # or fields(User)
 # get the schema
-T(user)  # or T(User)
+T(User)
+# replace fields
+user2 = User(user, name='replaced')
 ```
 
 validate:
