@@ -63,10 +63,20 @@ validate = compiler.compile(schema)
 3
 >>> f(-1)
 ...
-validr._exception.Invalid: value must >= 0
+validr._exception.Invalid: value must >= 0, value=-1
 >>> f("abc")
 ...
-validr._exception.Invalid: invalid int
+validr._exception.Invalid: invalid int, value=abc
+```
+
+转换成字符串或对象:
+
+```python
+>>> Compiler().compile(T.date)('2019-01-01')
+'2019-01-01'
+>>> Compiler().compile(T.date.object)('2019-01-01')
+datetime.date(2019, 1, 1)
+>>>
 ```
 
 ### 处理异常
@@ -92,10 +102,27 @@ try:
 except Invalid as ex:
     print(ex.message)
     print(ex.position)
+    print(ex.field)
+    print(ex.value)
+    print(str(ex))
 >>>
 invalid int
 numbers[1]
+numbers
+x
+numbers[1]: invalid int, value=x
 >>>
+```
+
+替换异常值，不抛出异常:
+
+```python
+>>> Compiler().compile(T.int.invalid_to(0))('x')
+0
+>>> Compiler().compile(T.int.default(0).invalid_to_default)('x')
+0
+>>> Compiler().compile(T.int.optional.invalid_to_default)('x')
+None
 ```
 
 #### 记录错误位置
