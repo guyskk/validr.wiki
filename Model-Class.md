@@ -1,7 +1,9 @@
 Model class is a convenient way to use schema, it's inspired by data class but
 works differently, it's much simpler and easy to use.
 
-define a base model, you can provide compiler and/or make the model immutable:
+#### Define a base model
+
+you can provide compiler and/or make the model immutable:
 
 ```python
 from validr import T, modelclass, asdict, fields, Invalid, ModelInvalid
@@ -16,7 +18,7 @@ class Model:
         pass
 ```
 
-define models by inheritance:
+#### Define models by inheritance
 
 ```python
 class User(Model):
@@ -25,7 +27,7 @@ class User(Model):
     name = T.str
 ```
 
-schema slice:
+#### Schema slice
 
 ```python
 UserID = User['id']
@@ -37,7 +39,7 @@ assert Lite == T.dict(
 )
 ```
 
-use the model:
+#### Use the model
 
 ```python
 user = User(id=1, name='test')
@@ -51,7 +53,7 @@ T(User)
 user2 = User(user, name='replaced')
 ```
 
-validate:
+#### Validate
 
 ```
 >>> user.id = 'abc'
@@ -68,7 +70,7 @@ validr._exception.ModelInvalid:
 +------+-------------+
 ```
 
-handle invalid:
+#### Handle invalid
 
 ```python
 try:
