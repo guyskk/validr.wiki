@@ -4,7 +4,7 @@ works differently, it's much simpler and easy to use.
 define a base model, you can provide compiler and/or make the model immutable:
 
 ```python
-from validr import T, modelclass, asdict, fields
+from validr import T, modelclass, asdict, fields, Invalid, ModelInvalid
 
 @modelclass # or @modelclass(compiler=compiler, immutable=False)
 class Model:
@@ -56,10 +56,10 @@ validate:
 ```
 >>> user.id = 'abc'
 ...
-validr._exception.Invalid: invalid int in id
+validr._exception.Invalid: id: invalid int, value=abc
 >>> User(id='abc')
 ...
-validr._exception.Invalid:
+validr._exception.ModelInvalid:
 +------+-------------+
 | Key  | Error       |
 +------+-------------+
@@ -67,3 +67,17 @@ validr._exception.Invalid:
 | id   | invalid int |
 +------+-------------+
 ```
+
+handle invalid:
+
+```python
+try:
+    User(id='abc')
+except ModelInvalid as ex:
+    for error in ex.errors:
+        print(error.position, error.message)
+>>>
+name required
+id invalid int
+```
+The `ModelInvalid.errors` is a list of `Invalid` instances, see [Usage-&-API#handle-exception](/guyskk/validr/wiki/Usage-&-API#handle-exception).
