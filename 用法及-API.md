@@ -86,6 +86,7 @@ datetime.date(2019, 1, 1)
 ```
 ValidrError
   - Invalid
+      - ModelInvalid
   - SchemaError
 ```
 
