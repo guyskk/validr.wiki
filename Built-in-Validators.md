@@ -24,7 +24,7 @@ T.union([...schemas])
 T.union(xxx=schema, ...).by(field)
 
 # Any
-# any()
+any()
 
 # Integer
 int(min=-sys.maxsize, max=sys.maxsize)
