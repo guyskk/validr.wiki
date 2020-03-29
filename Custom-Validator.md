@@ -117,43 +117,6 @@ validr._exception.Invalid: interval must <= 28800 seconds, value=10h
 validr._exception.SchemaError: invalid max value, schema=interval.max('12x')
 ```
 
-Another example, enum validator:
-
-```python
-@validator(accept=str, output=str)
-def enum_validator(compiler, items):
-    items = set(items.split())
-    def validate(value):
-        if value in items:
-            return value
-        raise Invalid('value must be one of {}'.format(items))
-    return validate
-
-compiler = Compiler(validators={'enum': enum_validator})
-f = compiler.compile(T.enum("A B C D"))
->>> f('A')
-'A'
->>>
-```
-
-Note：`items` can only be scalar type, so it's no ambiguity when convert schema to JSON.
-
-#### Create enum validator:
-
-```python
-from validr import T, Compiler, create_enum_validator
-
-abcd_validator = create_enum_validator('abcd', ['A', 'B', 'C', 'D'])
-compiler = Compiler(validators={"abcd": abcd_validator})
-f = compiler.compile(T.abcd.default("C"))
-
->>> f('A')
-'A'
->>> f('X')
-...
-validr._exception.Invalid: invalid abcd, expect one of ['A', 'B', 'C', 'D'], value=X
-```
-
 #### Create regex validator:
 
 ```python

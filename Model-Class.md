@@ -25,6 +25,17 @@ class User(Model):
     id = T.int
     age = T.int.default(18)
     name = T.str
+
+# play with typing
+class User(Model):
+    id: int = T.int
+    age: int = T.int.default(18)
+    name: str = T.str
+
+# nested models
+class Room(Model):
+    teacher = T.model(User)
+    students = T.list(T.model(User))
 ```
 
 #### Schema slice
