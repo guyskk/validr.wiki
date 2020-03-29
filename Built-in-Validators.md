@@ -16,8 +16,8 @@ list(minlen=0, maxlen=1024, unique=False)
 # example:
 T.list(T.str).maxlen(10).unique
 
-# Dict
-dict(key=None, value=None, minlen=0, maxlen=1024)
+# Dict, slim: remove None and empty items
+dict(key=None, value=None, minlen=0, maxlen=1024, slim=False)
 # example:
 T.dict({'key1': T.int, 'key2': T.int})
 T.dict(key1=T.int, key2=T.int)
