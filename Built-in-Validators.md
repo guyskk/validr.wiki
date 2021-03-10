@@ -29,6 +29,7 @@ enum([...values])
 T.enum('A B C')
 T.enum('A,B,C')
 T.enum(['A', 'B', 'C'])
+T.enum(EnumClass)
 
 # Union
 union([...schemas])
@@ -58,6 +59,11 @@ float(min=-sys.float_info.max, max=sys.float_info.max,
     exmin=-sys.float_info.max, exmax=sys.float_info.max)
 # example:
 T.float.min(0).exmax(1)
+
+# Bytes
+bytes(minlen=0, maxlen=-1)
+# example:
+T.bytes.minlen(0).maxlen(1024)
 
 # String
 # escape: HTML escape or not
