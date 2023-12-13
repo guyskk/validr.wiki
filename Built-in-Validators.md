@@ -45,7 +45,7 @@ any()
 T.any
 
 # Integer
-int(min=-sys.maxsize, max=sys.maxsize)
+int(min=-(2**64-1), max=2**64-1)
 # example:
 T.int.min(1).max(12)
 
@@ -75,6 +75,12 @@ str(minlen=0, maxlen=1024*1024, escape=False, strip=False, match=None, accept_ob
 # example:
 T.str.match('[a-zA-Z0-9]+')
 T.str.minlen(255).strip
+
+# Nullable string
+# parameters same as str validator
+nstr(minlen=0, maxlen=1024*1024, escape=False, strip=False, match=None, accept_object=False)
+# example:
+T.nstr.optional
 
 # Date, Time and Datetime, default format is ISO8601
 date(format='%Y-%m-%d', object=False)
